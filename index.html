@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('WhatsApp Image 2025-09-03 at 23.17.20_6d861497.jpg') no-repeat center center/cover;
+      min-height: 100vh;
+      color: black;
+    }
+
+   /* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.welcome-box {
+  font-size: 20px;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.menu {
+  display: flex;
+  gap: 25px;
+}
+
+.menu-item {
+  position: relative;
+}
+
+.menu > .menu-item > a {
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  display: none;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-radius: 8px;
+  min-width: 160px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.dropdown a {
+  padding: 10px 14px;
+  text-decoration: none;
+  color: black;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.dropdown a:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.menu-item.active .dropdown {
+  display: flex;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* ✅ Responsive Navbar */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hamburger {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 110px;
+    left: 10px;              /* left aligned */
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px;
+    border-radius: 10px;
+    width: 220px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 999;
+  }
+
+  .menu.active {
+    display: flex;
+  }
+
+  .menu-item {
+    margin: 10px 0;
+    text-align: left;
+  }
+
+  /* Dropdown mobile */
+  .dropdown {
+    position: static;
+    box-shadow: none;
+    margin-top: 5px;
+  }
+
+  .dropdown a {
+    text-align: left;
+    padding-left: 20px;
+  }
+}
+
+    /* Hero */
+   body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: black;
+  background: #f5f5f5; /* backup background color */
+}
+
+.hero {
+  margin-top: 120px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  padding: 40px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  text-align: center;
+
+  /* Background image hero ke liye */
+  background: url('WhatsApp Image 2025-09-03 at 23.17.20_6d861497.jpg') no-repeat center center/cover;
+  color: white;
+}
+
+
+    .hero h1 { font-size: 45px; margin: 0; color:black; }
+    .hero h2 { font-size: 24px; margin: 10px 0; color: #333; }
+    .hero p { font-size: 16px; line-height: 1.6; color: #222; }
+
+    /* Services */
+    section {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .services {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .service-card {
+      width: 160px;
+      height: 180px;
+      background: #ccc;
+      border-radius: 0 0 40px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 20px;
+      color: #000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .service-card:hover {
+      transform: scale(1.05);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 400px;
+      text-align: center;
+      position: relative;
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0,0,0,0.8);
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 40px;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    .social-links a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #00ffff;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      color: #ff00ff;
+    }.serv {
+  background: transparent;         /* default transparent */
+  transition: background 0.5s ease, transform 0.5s ease;
+}
+
+.serv.active {
+  background: white;               /* active hone par white */
+  transform: scale(1.02);          /* thoda zoom jesa effect */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+    section {
+      padding: 60px 20px;
+      text-align: center; background-color: white;
+    }
+
+    h1.section-title {
+      font-size: 36px;
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+    }
+
+    h1.section-title::after {
+      content: "";
+      position: absolute;
+      width: 60%;
+      height: 3px;
+      background: #00bcd4;
+      left: 20%;
+      bottom: -10px;
+      border-radius: 5px;
+    }
+
+    .timeline {
+      max-width: 800px;
+      margin: 40px auto;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #00bcd4;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin: 40px 0;
+      padding-left: 50px;
+      opacity: 0;
+      transform: translateX(50px);
+      animation: fadeIn 1s forwards;
+    }
+
+    .timeline-item:nth-child(1) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.6s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.9s; }
+    .timeline-item:nth-child(4) { animation-delay: 1.2s; }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 5px;
+      width: 20px;
+      height: 20px;
+      background: #00bcd4;
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(0,188,212,0.2);
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #00bcd4;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: #555;
+      font-size: 15px;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }.ser {
+  background: transparent;
+  transition: background 0.5s ease, transform 0.5s ease;
+  padding: 60px 20px; width: ;
+}
+
+.ser.active {
+  background: white;
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+/* Portfolio Section */
+#portfolio {
+  background: white;         /* sirf is section ke liye white background */
+  color: #222;               /* dark text */
+  padding: 60px 20px;
+  border-radius: 10px;
+  margin: 40px auto;
+  max-width: 1000px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* Title */
+#portfolio .section-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #111;
+}
+
+/* Timeline Design */
+.timeline {
+  position: relative;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.timeline-item {
+  background: #f9f9f9;        /* halki white card style */
+  padding: 20px;
+  margin: 15px 0;
+  border-left: 4px solid #007bff;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.timeline-item:hover {
+  transform: translateX(10px);
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.timeline-item h3 {
+  margin-bottom: 8px;
+  color: #007bff;
+}
+  /* Sections */
+    section {
+      min-height: 100vh;
+      padding: 120px 40px 60px; /* top padding because of fixed navbar */
+    }
+
+  /* About Me Section */
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.about-img img {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 5px solid #00bcd4;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  object-fit: cover;
+  animation: floatImg 3s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes floatImg {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.about-text {
+  max-width: 500px;
+}
+
+.about-text h1 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.about-text p {
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Hire Me Button */
+.hire-btn {
+  padding: 12px 28px;
+  background: #00bcd4;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+.hire-btn:hover {
+  background: #0097a7;
+  transform: scale(1.05);
+}
+
+    #work { background: #e3f2fd; }
+    #story { background: #fce4ec; }/* My Story Section */
+#story {
+  background: linear-gradient(135deg, #f3f3f3, #e3f2fd);
+  padding: 60px 20px;
+  text-align: center;
+}
+
+#story h1 {
+  font-size: 34px;
+  margin-bottom: 40px;
+}
+
+.story-container {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.story-card {
+  display: flex;
+  align-items: flex-start;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.story-card:hover {
+  transform: translateY(-6px);
+}
+
+.story-year {
+  font-size: 22px;
+  font-weight: bold;
+  color: #00bcd4;
+  margin-right: 20px;
+  min-width: 70px;
+  text-align: center;
+}
+
+.story-text h3 {
+  margin: 0 0 8px;
+  color: #333;
+}
+
+.story-text p {
+  margin: 0;
+  line-height: 1.6;
+  color: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .story-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .story-year {
+    margin-bottom: 10px;
+  }
+}
+/* My Work Section */
+#work {
+  background: #ffffff;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+#work h1 {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+#work p {
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.work-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.work-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  width: 280px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.work-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.work-content {
+  padding: 15px;
+}
+
+.work-content h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #333;
+}
+
+.work-content p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.work-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #00bcd4;
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.work-btn:hover {
+  background: #0097a7;
+}
+
+
+    h1 {
+      margin-top: 0;
+      font-size: 32px;
+    }
+    p {
+      max-width: 700px;
+      line-height: 1.6;
+    }/* Body pe image laga do */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: url('WhatsApp Image 2025-09-03 at 23.17.20_6d861497.jpg') no-repeat center center/cover;
+  min-height: 100vh;
+  color: black;
+}
+
+/* Hero section ko center kare */
+.hero {
+  margin-top: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* puri screen height */
+  text-align: center;
+}
+
+/* Hero ke andar white box */
+.hero-content {
+  background: rgba(255, 255, 255, 0.9); /* white with thoda transparency */
+  padding: 40px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  max-width: 800px;margin-top: 100px;
+} .container {
+      width: 900px;
+      height: 500px;
+      display: flex;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      background: white;
+    }
+
+    /* Left side */
+    .left {
+      flex: 1;
+      background: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      text-align: center;
+    }
+    .left h2 {
+      color: #00bcd4;
+      margin-bottom: 20px;
+    }
+
+    /* Right side */
+    .right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-box {
+      width: 80%;
+      max-width: 300px;
+      position: absolute;
+      transition: transform 0.6s ease;
+    }
+
+    .form-box form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-box h2 {
+      margin-bottom: 20px;
+      color: #333;
+      text-align: center;
+    }
+
+    .form-box input {
+      margin: 8px 0;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .form-box button {
+      margin-top: 15px;
+      padding: 12px;
+      background: #00bcd4;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .form-box button:hover {
+      background: #0097a7;
+    }
+
+    /* Default positions */
+    #login { transform: translateX(100%); }
+    #signup { transform: translateX(0); }
+
+    .right.active #login { transform: translateX(0); }
+    .right.active #signup { transform: translateX(-100%); }
+
+    /* Switch Button */
+    .switch-btn {
+      margin-top: 20px;
+      color: #00bcd4;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 400px;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input {
+      margin: 8px 0;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px;
+      background: #00bcd4;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0097a7;
+    }
+
+    .switch-btn {
+      margin-top: 20px;
+      color: #00bcd4;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Forms toggle */
+    .form-box {
+      display: none;
+    }
+    .form-box.active {
+      display: block;
+    }/* Hidden by default */
+.hidden {
+  opacity: 0;
+  transform: translateX(100px); /* right side se */
+  transition: all 0.8s ease-out;
+}
+
+/* When visible */
+.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="welcome-box">Welcome</div>
+    <div class="hamburger">☰</div>
+    <div class="menu">
+      <div class="menu-item">
+        <a href="#">Home ▾</a>
+        <div class="dropdown">
+          <a href="#">Home</a>
+          <a href="Welcome.html">Welcome</a>
+          <a href="#">Main</a>
+        </div>
+      </div>
+      <div class="menu-item">
+        <a href="#">About ▾</a>
+        <div class="dropdown">
+          <a href="#about-me">About Me</a>
+          <a href="#work">My Work</a>
+          <a href="#story">My Story</a>
+        </div>
+      </div>
+      <div class="menu-item">
+        <a href="#service">Services ▾</a>
+        <div class="dropdown">
+          <a href="#">Frontend</a>
+          <a href="#">Web Development</a>
+          <a href="#">Graphic Design</a>
+          <a href="#">UI/UX Design</a>
+        </div>
+      </div>
+      <div class="menu-item">
+        <a href="#">Portfolio ▾</a>
+        <div class="dropdown">
+         
+          <a href="#">My Skills</a>
+          <a href="#">Education</a>
+        </div>
+      </div>
+      <div class="menu-item">
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Portfolio Website</h1>
+    <h2>Front End Developer</h2>
+    <p>
+      I’m Afnan pervaiz, a passionate Frontend Developer with skills in HTML, CSS, JavaScript, and React JS. 
+      I enjoy creating modern, responsive websites that deliver great user experiences.
+    </p>
+  </div>
+</section>
+
+  <!-- Services -->
+   <!-- Sections -->
+ <section id="about-me">
+  <div class="about-container">
+    <div class="about-img">
+      <img src="WhatsApp Image 2025-09-03 at 23.17.20_6d861497.jpg" alt="Afnan Pervaiz" />
+    </div>
+    <div class="about-text">
+      <h1>About Me</h1>
+      <p>
+        I’m <b>Afnan Pervaiz</b>, a passionate <b>Frontend Developer</b>.  
+        I love building responsive, modern, and user-friendly websites using  
+        <b>HTML, CSS, JavaScript, and React JS</b>. My goal is to deliver  
+        seamless user experiences with clean, elegant designs.
+      </p>
+      <button class="hire-btn">Hire Me</button>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <h1>My Work</h1>
+  <p>Here are some of my recent projects that I designed & developed.</p>
+
+  <div class="work-container">
+
+    <div class="work-card">
+      <img src="pro1.png" alt="Project 1">
+      <div class="work-content">
+        <h3>Portfolio Website</h3>
+        <p>A modern personal portfolio with responsive UI and smooth animations.</p>
+        <a href="#" class="work-btn">View Project</a>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <img src="pr2.png" alt="Project 2">
+      <div class="work-content">
+        <h3>E-Commerce UI</h3>
+        <p>An elegant online store frontend design with cart and product pages.</p>
+        <a href="#" class="work-btn">View Project</a>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <img src="pr3.png" alt="Project 3">
+      <div class="work-content">
+        <h3>Business Landing Page</h3>
+        <p>A clean landing page template designed for businesses and startups.</p>
+        <a href="#" class="work-btn">View Project</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <section id="story">
+  <h1>My Story</h1>
+  <div class="story-container">
+    <div class="story-card">
+      <div class="story-year">2022</div>
+      <div class="story-text">
+        <h3>Journey Started</h3>
+        <p>I started exploring web development with HTML, CSS, and JavaScript. At this stage, I was experimenting with small projects and learning basics.</p>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-year">2024</div>
+      <div class="story-text">
+        <h3>Deep Dive into Frontend</h3>
+        <p>I gained strong skills in building responsive websites and started working with frameworks like React JS.</p>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-year">2025</div>
+      <div class="story-text">
+        <h3>Professional Projects</h3>
+        <p>I worked on multiple real-world projects, focusing on UI/UX and modern frontend development practices.</p>
+      </div>
+    </div>
+  </div>
+</section><!-- Services -->
+  <section id="service" class="serv">
+    <h1>Our Services</h1>
+    <p>  We provide modern and creative web development solutions, 
+    including clean HTML structures, responsive CSS designs, 
+    and interactive JavaScript functionality. Our focus is to 
+    deliver user-friendly interfaces with smooth experiences 
+    that help businesses grow online</p>
+    <div class="services">
+      <div class="service-card" data-service="HTML">HTML</div>
+      <div class="service-card" data-service="CSS">CSS</div>
+      <div class="service-card" data-service="JavaScript">JS</div>
+      <div class="service-card" data-service="UI/UX">UI/UX</div>
+    </div>
+  </section><section id="portfolio" class="ser">
+    <h1 class="section-title">My Portfolio & Journey</h1>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <h3>Experience</h3>
+        <p>Worked at <strong>Pisemsoft, Okara</strong> as a <em>Frontend Developer</em></p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>University</h3>
+        <p><strong>University of Okara</strong> – BSIT (CGPA: 3.1)</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>College</h3>
+        <p><strong>Punjab College Ellahabd</strong> – FSc Pre-Engineering (875 Marks)</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Skills</h3>
+        <p>Frontend Development | React.js | UI/UX | Web Developer</p>
+      </div>
+
+    </div>
+  </section>
+  <section id="contact">
+    <center>
+<div class="container">
+    <!-- Sign Up Form -->
+    <div class="form-box active" id="signupForm">
+      <h2>Sign Up</h2>
+      <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Sign Up</button>
+      </form>
+      <div class="switch-btn" onclick="showLogin()">Already have an account? Login</div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="form-box" id="loginForm">
+      <h2>Login</h2>
+      <form>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <div class="switch-btn" onclick="showSignup()">Don't have an account? Sign Up</div>
+    </div>
+  </div>
+</center></section>
+  
+  <!-- Modal -->
+  <div class="modal" id="serviceModal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+    </div>
+  </div></section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Afnan Pervaiz | All Rights Reserved</p>
+    <div class="social-links">
+      <a href="#">LinkedIn</a> | 
+      <a href="#">GitHub</a> | 
+      <a href="#">Twitter</a>
+    </div>
+  </footer>
+
+  <script>
+   // ==================== NAVBAR DROPDOWN ====================
+document.querySelectorAll('.menu-item > a').forEach(item => {
+  item.addEventListener('click', function(e) {
+    let parent = this.parentElement;
+    if (parent.querySelector(".dropdown")) {
+      e.preventDefault();
+      document.querySelectorAll('.menu-item').forEach(i => {
+        if (i !== parent) i.classList.remove('active');
+      });
+      parent.classList.toggle('active');
+    }
+  });
+});
+
+// Outside click → close dropdown
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.menu-item') && !e.target.closest('.hamburger')) {
+    document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+  }
+});
+
+// ==================== HAMBURGER MENU ====================
+const hamburger = document.querySelector('.hamburger');
+const menu = document.querySelector('.menu');
+
+hamburger.addEventListener('click', () => {
+  menu.classList.toggle('active');
+});
+
+// ==================== SERVICES MODAL ====================
+const modal = document.getElementById("serviceModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalDesc = document.getElementById("modalDesc");
+const closeBtn = document.querySelector(".close-btn");
+
+const serviceInfo = {
+  "HTML": "I build clean semantic HTML structures.",
+  "CSS": "I create modern responsive designs with CSS and frameworks.",
+  "JavaScript": "I develop interactive and dynamic websites.",
+  "UI/UX": "I design user-friendly interfaces with smooth UX."
+};
+
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const service = card.getAttribute("data-service");
+    modalTitle.textContent = service;
+    modalDesc.textContent = serviceInfo[service] || "Details coming soon...";
+    modal.style.display = "flex";
+  });
+});
+
+closeBtn.addEventListener('click', () => {
+  modal.style.display = "none";
+});
+
+window.addEventListener('click', (e) => {
+  if (e.target === modal) {
+    modal.style.display = "none";
+  }
+});
+
+// ==================== SCROLL DETECTION (Services Section) ====================
+const serviceSection = document.getElementById("service");
+
+window.addEventListener("scroll", () => {
+  const rect = serviceSection.getBoundingClientRect();
+  if (rect.top < window.innerHeight && rect.bottom > 0) {
+    serviceSection.classList.add("active");
+  } else {
+    serviceSection.classList.remove("active");
+  }
+});
+
+// Click on service link → highlight for 3s
+document.querySelectorAll("a[href='#service']").forEach(link => {
+  link.addEventListener("click", () => {
+    serviceSection.classList.add("active");
+    setTimeout(() => serviceSection.classList.remove("active"), 3000);
+  });
+});
+
+// ==================== LOGIN / SIGNUP SWITCH ====================
+const switchBtn = document.getElementById("switchForm");
+const formContainer = document.getElementById("formContainer");
+let loginVisible = false;
+
+switchBtn.addEventListener("click", () => {
+  formContainer.classList.toggle("active");
+  loginVisible = !loginVisible;
+  switchBtn.textContent = loginVisible 
+    ? "Don't have an account? Sign Up" 
+    : "Already have an account? Login";
+});
+
+function showLogin() {
+  document.getElementById("signupForm").classList.remove("active");
+  document.getElementById("loginForm").classList.add("active");
+}
+
+function showSignup() {
+  document.getElementById("loginForm").classList.remove("active");
+  document.getElementById("signupForm").classList.add("active");
+}
+
+// ==================== SCROLL ANIMATION FOR SECTIONS ====================
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold: 0.2 });
+
+sections.forEach(section => {
+  section.classList.add("hidden"); // start hidden
+  observer.observe(section);
+});
+
+</script>
+
+  </script>
+</body>
+</html>
